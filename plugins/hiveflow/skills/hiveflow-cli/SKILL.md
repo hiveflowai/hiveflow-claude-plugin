@@ -9,8 +9,10 @@ repos, the git worktrees and the local agents. The MCP tools reach the platform;
 the CLI reaches the laptop. Work that touches files, branches or pull requests
 happens there.
 
-Install with `npm install -g @hiveflow/cli@1.0.0`. Entry points: `hiveflow`,
-`hive`, `hf`, `flow`. Requires `bash`, `jq` and `curl`.
+Install with `npm install -g @hiveflow/cli@2.1.0` (a native binary for
+macOS, Linux and Windows). Entry points: `hiveflow`, `hive`, `hf`, `flow`.
+From 2.1.0 the CLI starts in `safe` mode and workers only run with the list
+the user approved.
 
 Verify what is installed before instructing the user — versions and available
 commands change:
