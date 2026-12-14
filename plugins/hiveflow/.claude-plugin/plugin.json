@@ -2,7 +2,7 @@
   "name": "hiveflow",
   "displayName": "Hiveflow",
   "description": "Operate your Hiveflow workspace from Claude Code: run visual AI workflows, talk to and supervise your AI agents, approve what they are waiting on, work kanban boards, and supervise the local workers that turn cards into pull requests.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Hiveflow",
     "email": "jo@hiveflow.ai",

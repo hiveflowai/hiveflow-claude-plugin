@@ -26,8 +26,9 @@ production stays a human decision. Nothing is assigned by naming a person; it is
 assigned by moving the card.
 
 Because of this, `move_card` can start real work on the user's machine (writing
-code, opening pull requests). Say what will likely happen before moving a card
-into a watched column.
+code, opening pull requests). Before moving a card into a watched column, say
+what will likely happen and ask the user to confirm; never move one there on
+your own initiative.
 
 ## Reading the state of a board
 
