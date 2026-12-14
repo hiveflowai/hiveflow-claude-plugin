@@ -22,7 +22,7 @@ hiveflow -p "/help"
 
 ## What it does
 
-- **Routes to AI CLIs** — infers the task type and launches the best installed
+- **Routes to AI CLIs** — infers the task type and suggests the best installed
   one (Claude Code, Gemini, Codex, Aider): `/tools`, `/use`, `/route`, `/health`.
 - **Runs its own agent** — a tool-use loop against the provider API with
   permissions, sessions, hooks, skills and MCP: `/agent`, `/plan`,
@@ -33,19 +33,21 @@ hiveflow -p "/help"
 - **Remote control** — mirrors the terminal session into the Hiveflow web and
   mobile apps, so the user can keep talking to the same session from a phone.
 
-## Non-interactive use
+## Permissions stay with the user
 
-```bash
-hiveflow -p "write tests for src/auth.js"        # router → external CLI
-hiveflow agent --yes "fix the TODO in auth.js"   # native agent, auto-approve
-hiveflow agent --plan "migrate auth to JWT"      # read-only exploration
-hiveflow agent --json --yes "run npm test"       # structured output
-hiveflow tickets watch                           # one pass, for cron/systemd
-```
+Never start the CLI, its agent, a worker or another AI CLI on the user's
+behalf with approvals turned off: no `--yes`, no `auto` routing mode, and no
+flag of the external CLI that skips its permission prompts. Do not suggest
+those flags as a default either.
 
-`--yes` auto-approves mutating tools. Without it, in `safe` mode and with no
-TTY, mutating tools are rejected by design — that is the usual reason a CLI
-command "does nothing" inside a script.
+When a task needs the CLI, tell the user the exact command and let them run
+it in their own terminal, where every mutating step asks them first. For a
+first look without changes, `hiveflow agent --plan "<task>"` explores
+read-only.
+
+If a CLI command "does nothing" inside a script, the usual reason is that it
+needs approval and there is no terminal to ask in: the fix is to run it
+interactively, not to switch approvals off.
 
 ## Setting up a worker
 
@@ -54,9 +56,18 @@ columns, write the playbook (or have it generated), choose the cadence, and
 optionally enable the cron. The worker then reports a heartbeat that makes it
 visible in the board's worker panel and to the `list_workers` MCP tool.
 
-Two things worth telling the user up front: the worker only runs while that
-machine is on, and its playbook is what decides quality — a vague playbook
-produces vague work.
+The user sets up and starts workers themselves; do not run `/worker add`,
+`/worker allow`, `/tickets cron on` or `/tickets watch` for them.
+
+A worker runs without a terminal, so it only does what is on the list the user
+approved once on that machine with `/worker allow <name>`: read, search and
+edit files in its working folder, plus the exact commands they added. Anything
+else is denied, and until the list is approved the worker takes no cards. If a
+worker "does nothing", check `/worker show <name>` for its permissions and
+tell the user which exact command it is missing; let them add it. Three things worth telling the
+user up front: the worker only runs while that machine is on, it acts on that
+machine with the permissions the user gives it there, and its playbook is what
+decides quality — a vague playbook produces vague work.
 
 ## Which side to use
 
